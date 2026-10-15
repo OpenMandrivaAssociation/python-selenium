@@ -67,6 +67,9 @@ EOF
 %build -p
 export CARGO_HOME=$PWD/.cargo
 export CARGO_NET_OFFLINE=true
+# Cargo.toml sets lto = true. Combined with the distro
+# -C linker-plugin-lto, rustc aborts in LLVM on __rust_alloc.
+export CARGO_PROFILE_RELEASE_LTO=off
 %build -a
 cargo tree --locked --offline --edges no-build,no-dev,no-proc-macro \
 	--prefix none --format '{l}: {p}' \
