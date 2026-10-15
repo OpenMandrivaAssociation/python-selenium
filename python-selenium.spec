@@ -9,7 +9,7 @@
 
 Name:		python-selenium
 Version:	4.44.0
-Release:	1
+Release:	2
 Summary:	Python language bindings for Selenium WebDriver
 License:	Apache-2.0
 Group:		Development/Python
@@ -33,7 +33,6 @@ BuildRequires:	python%{pyver}dist(websockets)
 BuildRequires:	python%{pyver}dist(websocket-client)
 BuildRequires:	python%{pyver}dist(wheel)
 BuildRequires:	cargo
-BuildRequires:	rust-packaging
 
 Requires:	python%{pyver}dist(certifi) >= 2021.10.8
 Requires:	python%{pyver}dist(trio) >= 0.17
@@ -49,12 +48,15 @@ Python language bindings for Selenium WebDriver.
 The selenium package is used to automate web browser interaction from Python.
 
 %prep -a
-# Extract vendored crates
+# Extract vendored crates. rust-packaging pulls python-rust2rpm, which
+# still requires Python 3.14.
 tar xf %{S:1}
-# Prep vendored crates dir
-%cargo_prep -v vendor
+rm -f Cargo.toml.orig
+mkdir -p .cargo
+cat > .cargo/config.toml << 'EOF'
+[net]
+offline = true
 
-cat >>.cargo/config <<EOF
 [source.crates-io]
 replace-with = "vendored-sources"
 
@@ -64,10 +66,12 @@ EOF
 
 %build -p
 export CARGO_HOME=$PWD/.cargo
+export CARGO_NET_OFFLINE=true
 %build -a
-# sort out crate licenses
-%cargo_license_summary
-%{cargo_license} > LICENSES.dependencies
+cargo tree --locked --offline --edges no-build,no-dev,no-proc-macro \
+	--prefix none --format '{l}: {p}' \
+	| sed -e "s: ($(pwd)[^)]*)::g" -e 's: / :/:g' -e 's:/: OR :g' \
+	| sort -u > LICENSES.dependencies
 
 %files
 %doc README.rst
