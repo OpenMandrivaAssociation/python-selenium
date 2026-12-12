@@ -8,8 +8,8 @@
 # NOTE	Source1 & yml.
 
 Name:		python-selenium
-Version:	4.44.0
-Release:	2
+Version:	4.55.0
+Release:	1
 Summary:	Python language bindings for Selenium WebDriver
 License:	Apache-2.0
 Group:		Development/Python
@@ -34,11 +34,12 @@ BuildRequires:	python%{pyver}dist(websocket-client)
 BuildRequires:	python%{pyver}dist(wheel)
 BuildRequires:	cargo
 
-Requires:	python%{pyver}dist(certifi) >= 2021.10.8
-Requires:	python%{pyver}dist(trio) >= 0.17
-Requires:	python%{pyver}dist(trio-websocket) >= 0.9
-Requires:	python%{pyver}dist(typing-extensions) >= 4.9
-Requires:	python%{pyver}dist(urllib3) >= 1.26
+Requires:	python%{pyver}dist(certifi) >= 2026.10.23
+Requires:	python%{pyver}dist(pysocks)
+Requires:	python%{pyver}dist(trio) >= 0.31
+Requires:	python%{pyver}dist(trio-websocket) >= 0.12.2
+Requires:	python%{pyver}dist(typing-extensions) >= 4.15
+Requires:	python%{pyver}dist(urllib3) >= 2.6.3
 Requires:	python%{pyver}dist(websocket-client) >= 1.8
 
 
